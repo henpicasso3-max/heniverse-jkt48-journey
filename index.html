@@ -129,13 +129,36 @@
           <p class="eyebrow">FILTER BY MY OSHI</p>
           <div class="oshi-filter" id="twoshot-oshi-filter"></div>
         </div>
-        <div class="memory-view-toolbar">
-          <div><span class="eyebrow">YOUR PERSONAL ARCHIVE</span><strong>Every picture tells a story.</strong></div>
-          <div class="view-switch">
-            <button class="view-switch-btn active" id="memory-view-cards" type="button">▦ Photos</button>
-            <button class="view-switch-btn" id="memory-view-timeline" type="button">☷ Timeline</button>
-          </div>
-        </div>
+        
+<div class="memory-view-toolbar">
+  <div>
+    <span class="eyebrow">YOUR PERSONAL ARCHIVE</span>
+    <strong>Every picture tells a story.</strong>
+  </div>
+
+  <div class="view-switch">
+    <button
+      class="view-switch-btn memory-view-btn active"
+      id="memory-view-cards"
+      type="button"
+      data-memory-page="twoshot"
+      data-view="cards"
+    >
+      ▦ Photos
+    </button>
+
+    <button
+      class="view-switch-btn memory-view-btn"
+      id="memory-view-timeline"
+      type="button"
+      data-memory-page="twoshot"
+      data-view="timeline"
+    >
+      ☷ Timeline
+    </button>
+  </div>
+</div>
+
         <div id="twoshot-card-grid" class="memory-card-grid"></div>
         <div id="twoshot-timeline" class="event-timeline" hidden></div>
       </section>
@@ -145,11 +168,27 @@
         <div class="event-filter-section"><p class="eyebrow">FILTER BY MY OSHI</p>
           <div class="oshi-filter" id="vc-oshi-filter"></div>
         </div>
-        <div class="memory-view-toolbar">
-          <button class="memory-view-btn active" data-memory-view="vc" data-view="cards">▦ Photos
-          </button>
-          <button class="memory-view-btn" data-memory-view="vc" data-view="timeline">☷ Timeline</button>
-        </div>
+        
+<div class="memory-view-toolbar">
+  <button
+    class="memory-view-btn active"
+    type="button"
+    data-memory-page="vc"
+    data-view="cards"
+  >
+    ▦ Photos
+  </button>
+
+  <button
+    class="memory-view-btn"
+    type="button"
+    data-memory-page="vc"
+    data-view="timeline"
+  >
+    ☷ Timeline
+  </button>
+</div>
+
         <div id="vc-card-grid" class="memory-card-grid"></div>
         <div id="vc-timeline" class="event-timeline" hidden></div>
       </section>
