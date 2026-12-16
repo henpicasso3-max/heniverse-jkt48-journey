@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal JKT48 fan portfolio — my oshi, memories, events, and creator journey.">
+  <title>HEN PICASSO — My JKT48 Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="mobile-menu" id="menu-toggle" aria-label="Buka navigasi">☰</button>
+    <a class="brand" href="#home" aria-label="OshiVerse Home"><span class="brand-mark">♡</span><span><b class="brand-name">HeniVerse</b><small>MY JKT48 JOURNEY</small></span></a>
+    <div class="top-actions"><span class="top-note">A little place for my favorite memories</span><div class="top-avatar">HP</div></div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="profile-card">
+        <div class="profile-avatar">HP</div>
+        <div><strong>My Fan Portfolio</strong><small>JKT48 Fan & Creator</small></div>
+      </div>
+      <p class="nav-label">MENU UTAMA</p>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-page="oshi"><span class="nav-icon">♡</span>My Oshi</button>
+        <button class="nav-item" data-page="events"><span class="nav-icon">▦</span>Event Journal</button>
+        <button class="nav-item" data-page="favorites"><span class="nav-icon">♫</span>Favorites</button>
+        <button class="nav-item" data-page="content"><span class="nav-icon">▶</span>My Content</button>
+        <button class="nav-item" data-page="about"><span class="nav-icon">◎</span>About Me</button>
+      </nav>
+      <div class="sidebar-note"><span class="note-icon">✦</span><strong>My little universe</strong><p>Tempat menyimpan cerita, karya, dan kenangan perjalanan sebagai fans JKT48.</p></div>
+      <div class="sidebar-footer">FAN-MADE PERSONAL WEBSITE</div>
+    </aside>
+
+    <main class="content">
+      <section class="page active" id="page-home">
+        <div class="welcome-row"><div><p class="eyebrow">WELCOME TO MY WORLD</p><h1>My JKT48 Journey<span class="pink">.</span></h1><p class="muted">A collection of memories, moments, and stories that mean something to me.</p></div><span class="date-chip" id="today-label">MY FAN SPACE ✦</span></div>
+        <div class="hero reveal">
+          <div class="hero-copy"><span class="hero-tag">PERSONAL FAN PORTFOLIO</span><h2>Every moment<br>has a <em>story.</em></h2><p>Selamat datang di ruang kecil tempat saya menyimpan perjalanan, member favorit, dan karya konten JKT48.</p><button class="primary-btn" data-jump="events">Explore my journey <span>→</span></button></div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-heart">♡</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="hero-caption">MY FAVORITE<br>MEMORIES</div></div>
+        </div>
+        <div class="stats-grid reveal">
+          <article class="stat-card"><span class="stat-icon pink-bg">♡</span><div><strong>05</strong><small>My Oshi</small></div></article>
+          <article class="stat-card"><span class="stat-icon purple-bg">▧</span><div><strong id="shot-count">0</strong><small>2-Shot Memories</small></div></article>
+          <article class="stat-card"><span class="stat-icon peach-bg">▦</span><div><strong id="event-count">0</strong><small>Event Journal</small></div></article>
+          <article class="stat-card"><span class="stat-icon blue-bg">▶</span><div><strong>02</strong><small>TikTok Accounts</small></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">THE SPECIAL FIVE</p><h2>My Oshi</h2></div><button class="link-btn" data-jump="oshi">See all members →</button></div>
+        <div class="oshi-grid compact reveal" id="home-oshi"></div>
+        <div class="section-heading"><div><p class="eyebrow">LITTLE MOMENTS</p><h2>Recent memories</h2></div><button class="link-btn" data-jump="twoshot">Open 2-Shot Timeline →</button></div>
+        <div class="memory-grid reveal" id="home-memories"></div>
+        <div class="creator-banner reveal"><div><p class="eyebrow">ALSO CREATING</p><h2>Sharing my JKT48 moments.</h2><p class="muted">Temukan konten yang saya bagikan melalui dua akun TikTok.</p></div><button class="outline-btn" data-jump="content">Discover my content →</button></div>
+      </section>
+
+      <section class="page" id="page-oshi">
+        <div class="page-heading"><p class="eyebrow">THE MEMBERS I CHERISH</p><h1>My Oshi</h1><p class="muted">Lima member favorit yang menjadi bagian dari perjalanan fan saya.</p></div>
+        <div id="oshi-groups"></div>
+      </section>
+
+      <section class="page" id="page-events">
+        <div class="page-heading"><p class="eyebrow">MY FAN EXPERIENCES</p><h1>Event Journal</h1><p class="muted">Catatan event, pengalaman, dan cerita di balik setiap momen.</p></div>
+        <div class="journal-intro reveal"><span class="journal-symbol">✦</span><div><strong>Every event leaves a memory.</strong><p class="muted">Pilih jenis event untuk melihat dokumentasinya, atau buka timeline untuk melihat seluruh perjalanan secara kronologis.</p></div></div>
+        <div class="event-category-grid reveal">
+          <button class="event-category-card shot-category" data-jump="twoshot"><span class="event-category-icon">▧</span><span class="event-category-copy"><strong>2-Shot Gallery</strong><small>Foto dan kenangan bersama member</small></span><span class="category-arrow">→</span></button>
+          <button class="event-category-card vc-category" data-jump="vc"><span class="event-category-icon">▣</span><span class="event-category-copy"><strong>Video Call</strong><small>Catatan dan dokumentasi VC</small></span><span class="category-arrow">→</span></button>
+        </div>
+        <div class="timeline-heading"><div><p class="eyebrow">ALL EXPERIENCES</p><h2>Event Timeline</h2><p class="muted">Gabungan seluruh event berdasarkan tanggal.</p></div><span class="timeline-count" id="event-count-label">0 events</span></div>
+        <div id="event-timeline" class="event-timeline"></div>
+      </section>
+
+      <section class="page" id="page-twoshot">
+        <div class="page-heading"><button class="back-link" data-jump="events">← Back to Event Journal</button><p class="eyebrow">PHOTO MEMORIES</p><h1>2-Shot Timeline</h1><p class="muted">Semua sesi 2-shot tersusun berdasarkan tanggal.</p></div>
+        <div id="twoshot-timeline" class="event-timeline"></div>
+      </section>
+
+      <section class="page" id="page-vc">
+        <div class="page-heading"><button class="back-link" data-jump="events">← Back to Event Journal</button><p class="eyebrow">PERSONAL MOMENTS</p><h1>Video Call Timeline</h1><p class="muted">Catatan percakapan dan kenangan dari setiap sesi VC.</p></div>
+        <div id="vc-timeline" class="event-timeline"></div>
+      </section>
+
+      <section class="page" id="page-favorites">
+        <div class="page-heading"><p class="eyebrow">THINGS I LOVE</p><h1>Favorites</h1><p class="muted">Lagu, setlist, performance, dan momen JKT48 pilihan pribadi.</p></div>
+        <div class="favorite-grid">
+          <article class="favorite-card"><span class="favorite-art art-pink">♫</span><div><span class="eyebrow">MUSIC COLLECTION</span><h3>Favorite Songs</h3><p class="muted">Tempat mencatat lagu JKT48 yang paling sering diputar.</p><span class="coming-label">ADD YOUR PICKS</span></div></article>
+          <article class="favorite-card"><span class="favorite-art art-purple">✧</span><div><span class="eyebrow">STAGE MEMORIES</span><h3>Favorite Setlists</h3><p class="muted">Setlist dan pertunjukan yang punya kesan tersendiri.</p><span class="coming-label">ADD YOUR PICKS</span></div></article>
+          <article class="favorite-card"><span class="favorite-art art-peach">♡</span><div><span class="eyebrow">SPECIAL MOMENTS</span><h3>Favorite Moments</h3><p class="muted">Momen yang selalu ingin dikenang kembali.</p><span class="coming-label">ADD YOUR PICKS</span></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-content">
+        <div class="page-heading"><p class="eyebrow">MY CREATOR SPACE</p><h1>My Content</h1><p class="muted">Dua akun TikTok tempat saya berbagi konten seputar JKT48.</p></div>
+        <div class="creator-grid">
+          <article class="creator-card"><div class="creator-top"><div class="tiktok-mark">♪</div><span class="creator-number">ACCOUNT 01</span></div><h2>Hen Picasso</h2><p class="muted">Content creator JKT48</p><div class="creator-handle">@username_01</div><p class="creator-description">Akun pertama untuk berbagi konten, momen, dan hal menarik seputar JKT48.</p><a class="primary-btn disabled-link" href="#" aria-disabled="true">Profile link coming soon ↗</a></article>
+          <article class="creator-card"><div class="creator-top"><div class="tiktok-mark">♪</div><span class="creator-number">ACCOUNT 02</span></div><h2>Hen Octaviani</h2><p class="muted">Content creator JKT48</p><div class="creator-handle">@username_02</div><p class="creator-description">Akun kedua untuk karya dan konten JKT48 lainnya.</p><a class="primary-btn disabled-link" href="#" aria-disabled="true">Profile link coming soon ↗</a></article>
+        </div>
+        <div class="tip-box"><strong>✦ Siapkan akunmu</strong><p class="muted">Username, foto profil, bio, dan tautan TikTok dapat diisi jika mempunyai akun tambahan.</p></div>
+      </section>
+
+      <section class="page" id="page-about">
+        <div class="page-heading"><p class="eyebrow">THE PERSON BEHIND THIS SPACE</p><h1>About Me</h1><p class="muted">A little introduction from the fan behind OshiVerse.</p></div>
+        <div class="about-card"><div class="about-avatar">HP</div><div><span class="eyebrow">HELLO, NICE TO MEET YOU</span><h2>The fan behind the memories.</h2><p class="muted">Saya adalah penggemar JKT48 yang menikmati perjalanan mengenal para member, mengabadikan momen, menghadiri event, dan berbagi konten melalui TikTok. Website ini menjadi ruang personal untuk menyimpan cerita tersebut.</p><div class="about-tags"><span>JKT48 Fan</span><span>Content Creator</span><span>Memory Collector</span></div></div></div>
+        <div class="disclaimer"><strong>Fan-made personal project</strong><p>Website ini dibuat sebagai proyek pribadi oleh penggemar dan tidak berafiliasi, dikelola, atau didukung secara resmi oleh JKT48. Seluruh nama dan identitas member merupakan milik pemegang hak masing-masing.</p></div>
+      </section>
+      <footer>Made with ♡ · Personal JKT48 Fan Portfolio · Not affiliated with JKT48</footer>
+    </main>
+  </div>
+
+  <section class="member-profile-screen" id="member-profile-screen" aria-hidden="true"></section>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightbox-close" aria-label="Tutup">×</button><div class="lightbox-content"><div class="placeholder-photo large-placeholder" id="lightbox-art"><span>♡</span></div><div class="lightbox-caption" id="lightbox-caption"></div></div></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
