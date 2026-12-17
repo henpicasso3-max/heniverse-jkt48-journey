@@ -66,7 +66,7 @@
           <div class="hero-copy">
             <span class="hero-tag">PERSONAL FAN PORTFOLIO</span>
             <h2>Every moment<br>has a <em>story.</em></h2>
-            <p>Selamat datang di ruang kecil tempatku menyimpan perjalanan, cinta, dan karya konten JKT48.</p>
+            <p>Selamat datang di ruang kecil tempat saya menyimpan perjalanan, member favorit, dan karya konten JKT48.</p>
             <button class="primary-btn" data-jump="events">Explore my journey <span>→</span></button>
           </div>
           <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-heart">♡</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="hero-caption">MY FAVORITE<br>MEMORIES</div></div>
@@ -123,72 +123,36 @@
         <div class="page-heading">
           <button class="back-link" data-jump="events">← Back to Event Journal</button>
           <p class="eyebrow">PHOTO MEMORIES</p><h1>2-Shot Memories</h1>
-          <p class="muted">Lihat kembali dokumentasi Foto beserta timeline.</p>
+          <p class="muted">Lihat kembali dokumentasi dalam bentuk kartu atau timeline kronologis.</p>
         </div>
         <div class="event-filter-section">
-          <p class="eyebrow">FILTER BY MY OSHI</p>
-          <div class="oshi-filter" id="twoshot-oshi-filter"></div>
+          <strong>Filter by oshi</strong>
+          <div id="twoshot-oshi-filter" class="oshi-filter"></div>
         </div>
-        
-<div class="memory-view-toolbar">
-  <div>
-    <span class="eyebrow">YOUR PERSONAL ARCHIVE</span>
-    <strong>Every picture tells a story.</strong>
-  </div>
-
-  <div class="view-switch">
-    <button
-      class="view-switch-btn memory-view-btn active"
-      id="memory-view-cards"
-      type="button"
-      data-memory-page="twoshot"
-      data-view="cards"
-    >
-      ▦ Photos
-    </button>
-
-    <button
-      class="view-switch-btn memory-view-btn"
-      id="memory-view-timeline"
-      type="button"
-      data-memory-page="twoshot"
-      data-view="timeline"
-    >
-      ☷ Timeline
-    </button>
-  </div>
-</div>
-
+        <div class="memory-view-toolbar">
+          <div><span class="eyebrow">YOUR PERSONAL ARCHIVE</span><strong>Every picture tells a story.</strong></div>
+          <div class="view-switch">
+            <button class="view-switch-btn active" data-memory-page="twoshot" data-view="cards" type="button">▦ Cards</button>
+            <button class="view-switch-btn" data-memory-page="twoshot" data-view="timeline" type="button">☷ Timeline</button>
+          </div>
+        </div>
         <div id="twoshot-card-grid" class="memory-card-grid"></div>
         <div id="twoshot-timeline" class="event-timeline" hidden></div>
       </section>
 
       <section class="page" id="page-vc">
-        <div class="page-heading"><button class="back-link" data-jump="events">← Back to Event Journal</button><p class="eyebrow">PERSONAL MOMENTS</p><h1>Video Call Timeline</h1><p class="muted">Catatan percakapan dan kenangan dari setiap sesi VC.</p></div>
-        <div class="event-filter-section"><p class="eyebrow">FILTER BY MY OSHI</p>
-          <div class="oshi-filter" id="vc-oshi-filter"></div>
+        <div class="page-heading"><button class="back-link" data-jump="events">← Back to Event Journal</button><p class="eyebrow">PERSONAL MOMENTS</p><h1>Video Call Memories</h1><p class="muted">Catatan percakapan dan kenangan dari setiap sesi VC.</p></div>
+        <div class="event-filter-section">
+          <strong>Filter by oshi</strong>
+          <div id="vc-oshi-filter" class="oshi-filter"></div>
         </div>
-        
-<div class="memory-view-toolbar">
-  <button
-    class="memory-view-btn active"
-    type="button"
-    data-memory-page="vc"
-    data-view="cards"
-  >
-    ▦ Photos
-  </button>
-
-  <button
-    class="memory-view-btn"
-    type="button"
-    data-memory-page="vc"
-    data-view="timeline"
-  >
-    ☷ Timeline
-  </button>
-</div>
-
+        <div class="memory-view-toolbar">
+          <div><span class="eyebrow">YOUR PERSONAL ARCHIVE</span><strong>Every conversation has a story.</strong></div>
+          <div class="view-switch">
+            <button class="view-switch-btn active" data-memory-page="vc" data-view="cards" type="button">▦ Cards</button>
+            <button class="view-switch-btn" data-memory-page="vc" data-view="timeline" type="button">☷ Timeline</button>
+          </div>
+        </div>
         <div id="vc-card-grid" class="memory-card-grid"></div>
         <div id="vc-timeline" class="event-timeline" hidden></div>
       </section>
@@ -205,7 +169,7 @@
         <div id="favorite-playlists" class="playlist-grid"></div>
         <div class="section-heading"><div><p class="eyebrow">MOMENTS TO REMEMBER</p><h2>Favorite Performances</h2></div></div>
         <div id="favorite-performances" class="performance-grid"></div>
-        <p class="music-note">♫ Koleksi ini hanya berupa katalog kenangan. Tidak ada audio yang diputar di website.</p>
+        <p class="music-note">Koleksi ini hanya berupa katalog kenangan. Tidak ada audio yang diputar di website.</p>
       </section>
 
       <section class="page" id="page-content">
@@ -226,12 +190,12 @@
         <div class="section-heading"><div><p class="eyebrow">A FEW THINGS ABOUT ME</p><h2>My little interests</h2></div></div>
         <div class="interest-grid">
           <article class="interest-card"><span>♡</span><strong>JKT48</strong><small>My favorite idol group</small></article>
-          <article class="interest-card"><span>▧</span><strong>Photography</strong><small>Collecting little moments</small></article>
-          <article class="interest-card"><span>▶</span><strong>Content</strong><small>Sharing stories online</small></article>
+          <article class="interest-card"><span>▧</span><strong>Manchester United</strong><small>My favorite football team</small></article>
+          <article class="interest-card"><span>▶</span><strong>F1</strong><small>Simply Lovely</small></article>
           <article class="interest-card"><span>✦</span><strong>Memories</strong><small>Keeping meaningful things</small></article>
         </div>
         <section class="guestbook-section">
-          <div class="guestbook-heading"><div><p class="eyebrow">A LITTLE HELLO</p><h2>Guestbook</h2><p class="muted">Tinggalkan pesan singkat untuk mengisi sudut kecil HeniVerse.</p></div><span class="guestbook-icon">✎</span></div>
+          <div class="guestbook-heading"><div><p class="eyebrow">A LITTLE MEMORY</p><h2>Love Letter</h2><p class="muted">Tinggalkan pesan singkat untuk mengisi sudut kecil HeniVerse.</p></div><span class="guestbook-icon">✎</span></div>
           <form id="guestbook-form" class="guestbook-form">
             <label for="guestbook-name">Your name</label><input id="guestbook-name" name="name" maxlength="35" placeholder="Nama panggilan..." required>
             <label for="guestbook-message">Your message</label><textarea id="guestbook-message" name="message" maxlength="180" rows="3" placeholder="Tulis pesan singkat..." required></textarea>

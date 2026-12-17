@@ -223,7 +223,7 @@ footer{text-align:center;color:var(--muted);font-size:9px;padding:36px 0 8px}
 @keyframes profileReveal{from{opacity:0}to{opacity:1}}
 body.profile-is-open{overflow:hidden}
 .member-profile-layout{--member:#e77aa6;--member-soft:#fff0f6;position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(300px,38%) 1fr;background:linear-gradient(115deg,var(--member) 0%,var(--member) 11%,#fff 11%,#fff 28%,color-mix(in srgb,var(--member) 88%,#17245b) 28%,#18275f 100%);color:#fff}
-.member-profile-back{z-index:5;top:25px;left:25px;display:flex;align-items:center;gap:10px;border:1px solid #ffffff65;background:#101b4b38;color:#fff;border-radius:30px;padding:9px 15px 9px 10px;cursor:pointer;backdrop-filter:blur(8px)}
+.member-profile-back{position:absolute;z-index:5;top:25px;left:25px;display:flex;align-items:center;gap:10px;border:1px solid #ffffff65;background:#101b4b38;color:#fff;border-radius:30px;padding:9px 15px 9px 10px;cursor:pointer;backdrop-filter:blur(8px)}
 .member-profile-back span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#ffffff26;font-size:22px;line-height:1}
 .member-profile-back small{font-size:9px;font-weight:800;letter-spacing:1px}
 .member-profile-photo-panel{position:relative;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f7f4f7 100%);padding:80px 22px 0}
@@ -316,342 +316,89 @@ body.profile-is-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 html,body{width:100%;max-width:100%;overflow-x:clip}
 
+/* HeniVerse interaction and memory detail refinements */
+.oshi-card { cursor: default; }
+.oshi-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 8px 11px;
+  border: 1px solid var(--member);
+  border-radius: 8px;
+  background: var(--member-soft);
+  color: var(--member);
+  font: 800 9px 'DM Sans', sans-serif;
+  letter-spacing: .8px;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+.oshi-profile-link:hover { transform: translateY(-2px); background: var(--member); color: #fff; }
+.oshi-profile-link:focus-visible,
+.view-switch-btn:focus-visible,
+.oshi-filter-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.event-filter-section > strong { font: 700 12px 'Plus Jakarta Sans', sans-serif; }
+.oshi-filter-btn { background: var(--panel); border-color: var(--line); color: var(--ink); }
+.oshi-filter-btn.active { background: var(--member-soft); border-color: var(--member); color: var(--member); }
+.oshi-filter-avatar { background: var(--member-soft); color: var(--member); }
+.memory-card-open { margin-top: 5px; color: var(--member); font-size: 9px; font-style: normal; font-weight: 800; letter-spacing: .8px; }
+.lightbox-content.shot-detail-mode { width: min(760px, 100%); padding: 0; overflow: auto; }
+.shot-detail-photo { display: block; width: 100%; max-height: 48vh; object-fit: contain; background: #100d17; }
+.shot-detail-placeholder { min-height: 230px; display: grid; place-items: center; background: var(--panel-soft); color: var(--pink); font-size: 65px; }
+.shot-detail-copy { padding: 24px 28px 28px; }
+.shot-detail-copy .eyebrow { margin-bottom: 9px; }
+.shot-detail-copy h2 { margin: 0 0 7px; font-size: clamp(22px, 4vw, 30px); }
+.shot-detail-member { margin: 0; color: var(--member); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
+.shot-detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+.shot-detail-meta div { display: grid; gap: 7px; padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-soft); min-width: 0; }
+.shot-detail-meta small, .shot-detail-story > small { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: 1.3px; }
+.shot-detail-meta strong { font-size: 11px; overflow-wrap: anywhere; }
+.shot-detail-story { border-top: 1px solid var(--line); padding-top: 17px; }
+.shot-detail-story p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; font-weight: 400; }
+.shot-detail-note { margin: 16px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
+@media (max-width: 480px) {
+  .shot-detail-copy { padding: 19px; }
+  .shot-detail-meta { grid-template-columns: 1fr; }
+}
+.oshi-filter { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.oshi-filter-btn { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; font: 600 11px 'DM Sans', sans-serif; cursor: pointer; transition: .2s ease; }
+.oshi-filter-btn:hover { transform: translateY(-2px); border-color: var(--member); }
+.oshi-filter-avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-weight: 800; }
 
-/* =====================================
-   PREMIUM OSHI PROFILE TRANSITION
-===================================== */
-
-#member-profile-screen {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity .45s ease,
-    visibility .45s ease;
-}
-
-#member-profile-screen.open {
-  opacity: 1;
-  visibility: visible;
-}
-/* Halaman masuk dari kanan */
-.member-profile-layout.profile-enter {
-  animation: profileSlideIn .65s cubic-bezier(.22,.8,.25,1) both;
-}
-/* Konten masuk secara bertahap */
-.profile-content-enter {
-  opacity: 0;
-  animation: profileContentIn .75s cubic-bezier(.22,.8,.25,1) .12s both;
-}
-/* Animasi keluar */
-.member-profile-layout.profile-exit {
-  animation: profileSlideOut .4s cubic-bezier(.55,.05,.8,.4) both;
-}
-@keyframes profileSlideIn {
-  from {
-    opacity: 0;transform: translateX(100%);
-  }
-  to {
-    opacity: 1;transform: translateX(0);
-  }
-}
-
-@keyframes profileContentIn {
-  from {
-    opacity: 0;
-    transform: translateX(65px);
-  }
-  to {
-    opacity: 1;transform: translateX(0);
-  }
-}
-@keyframes profileSlideOut {
-  from {
-    opacity: 1;transform: translateX(0);
-  }
-  to {
-    opacity: 0;transform: translateX(-35%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .member-profile-layout.profile-enter,
-  .member-profile-layout.profile-exit,
-  .profile-content-enter {
-    animation-duration: .01ms;
-  }
-}
-
-
-/* =========================================
-   HENIVERSE - CARD TO PROFILE TRANSITION
-========================================= */
-
-.oshi-transition-overlay {
+/* Restore the original Oshi card-to-profile transition */
+.oshi-transition-overlay{
   position:fixed;
   inset:0;
   z-index:10001;
-  background:rgba(12,10,20,.76);
-  backdrop-filter:blur(9px);
+  background:rgba(10,8,14,.88);
+  opacity:0;
   pointer-events:none;
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+.member-profile-screen.profile-reveal .member-profile-photo-panel.profile-content-enter{
+  animation:profileContentEnter .75s cubic-bezier(.22,.8,.25,1) both;
+  animation-delay:.08s;
+}
+.member-profile-screen.profile-reveal .member-profile-info-panel.profile-content-enter{
+  animation:profileContentEnter .85s cubic-bezier(.22,.8,.25,1) both;
+  animation-delay:.18s;
+}
+@keyframes profileContentEnter{
+  from{opacity:0;transform:translateX(34px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .member-profile-screen.profile-reveal .profile-content-enter{animation:none!important}
 }
 
-/* Card yang sedang berpindah */
-body.profile-is-open {
-  overflow:hidden;
-}
 
-/* Profil muncul setelah card bergerak ke kiri */
-#member-profile-screen.profile-reveal {
-  animation:profileBackgroundIn .65s ease both;
-}
-
-@keyframes profileBackgroundIn {
-  from {
-    opacity:0;
-    backdrop-filter:blur(0);
-  }
-  to {
-    opacity:1;
-    backdrop-filter:blur(12px);
-  }
-}
-
-/* Foto dan informasi muncul menyusul */
-#member-profile-screen.profile-reveal .profile-content-enter {
-  animation:profileContentReveal .8s cubic-bezier(.22,.8,.25,1) both;
-}
-
-#member-profile-screen.profile-reveal .member-profile-info-panel {
-  animation-delay:.16s;
-}
-
-@keyframes profileContentReveal {
-  from {
-    opacity:0;
-    transform:translateX(75px);
-  }
-  to {
-    opacity:1;
-    transform:translateX(0);
-  }
-}
-
-/* Navigasi profil */
-.profile-navigation {
-  position:absolute;
-  top:24px;
-  left:28px;
-  z-index:20;
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-/* Tombol interaksi */
-.profile-interactions {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.profile-interaction-btn {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:30px;
-  padding:10px 16px;
-  background:rgba(255,255,255,.12);
-  color:inherit;
-  font:inherit;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.6px;
-  cursor:pointer;
-  backdrop-filter:blur(12px);
-  transition:background .25s,transform .25s,border-color .25s;
-}
-.profile-interaction-btn span {
-  display:grid;place-items:center;min-width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.2);font-size:10px;
-}
-.profile-interaction-btn:hover {
-  transform:translateY(-3px);background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.5);
-}
-.profile-interaction-btn.shot-btn {
-  border-color:rgba(231,122,166,.55);
-}
-.profile-interaction-btn.vc-btn {
-  border-color:rgba(112,160,255,.55);
-}
-/* Responsif */
-@media(max-width:600px) {
-  .profile-navigation {
-    top:14px;left:14px;right:14px;gap:8px;
-  }
-  .profile-interactions {
-    gap:6px;
-  }
-  .profile-interaction-btn {
-    padding:8px 11px;font-size:9px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  #member-profile-screen.profile-reveal,
-  #member-profile-screen.profile-reveal .profile-content-enter {
-    animation-duration:.01ms;
-  }
-}
- 
-/* EVENT OSHI FILTER */
-
-.event-filter-section {
-  margin: 28px 0 20px;
-}
-
-.oshi-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.oshi-filter-btn {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 15px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
-  transition: .25s ease;
-}
-
-.oshi-filter-btn:hover {
-  transform: translateY(-3px);
-  border-color: var(--member);
-}
-
-.oshi-filter-btn.active {
-  background: var(--member-soft);
-  border-color: var(--member);
-  color: var(--member);
-  box-shadow: 0 5px 18px rgba(0,0,0,.08);
-}
-
-.oshi-filter-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  background: var(--member-soft);
-  color: var(--member);
-  font-weight: 800;
-}
-
-.memory-view-toolbar {
-  display: flex;
-  gap: 8px;
-  margin: 22px 0;
-}
-
-.memory-view-btn {
-  padding: 10px 18px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
-  transition: .25s ease;
-}
-
-.memory-view-btn.active {
-  background: var(--accent, #e77aa6);
-  color: white;
-  border-color: transparent;
-}
-
-.memory-card-grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 18px;
-}
-
-.event-memory-card {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--card);
-  cursor: pointer;
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.event-memory-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 35px rgba(0,0,0,.12);
-}
-
-.event-memory-image {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  display: block;
-}
-
-.event-memory-placeholder {
-  width: 100%;
-  aspect-ratio: 4/3;
-  display: grid;
-  place-items: center;
-  font-size: 42px;
-  background: var(--member-soft);
-  color: var(--member);
-}
-
-.event-memory-info {
-  padding: 15px;
-}
-
-.event-memory-info strong {
-  display: block;
-  margin: 7px 0;
-  color: var(--text);
-}
-
-.event-memory-info small {
-  color: var(--muted);
-}
-
-.event-memory-type {
-  color: var(--member);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-@media(max-width:800px) {
-  .memory-card-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-}
-
-@media(max-width:480px) {
-  .memory-card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .oshi-filter {
-    gap: 7px;
-  }
-
-  .oshi-filter-btn {
-    padding: 7px 10px;
-    font-size: 12px;
-  }
-}
+/* Full-screen 2-Shot memory profile, matching My Oshi profile transition */
+.shot-profile-photo{object-fit:contain!important;object-position:center center!important;background:#fff;mask-image:none!important;padding:18px 0;}
+.shot-profile-layout .member-profile-photo-panel{background:linear-gradient(180deg,#ffffff,#f7f7f7);}
+.shot-profile-copy h1{font-size:clamp(38px,6vw,82px);line-height:1.02;letter-spacing:-.055em;overflow-wrap:anywhere;}
+.shot-profile-facts{margin-top:25px;}
+.shot-profile-story{position:relative;z-index:1;border-top:1px solid #ffffff25;padding-top:18px;margin-top:20px;max-width:760px;}
+.shot-profile-story>small{color:#ffffffa8;font-size:9px;font-weight:800;letter-spacing:1.5px;}
+.shot-profile-story p{margin:9px 0 0;color:#ffffffd0;font-size:clamp(11px,1.1vw,14px);line-height:1.85;font-weight:400;}
+@media(max-width:760px){.shot-profile-photo{padding:0 10px!important;object-fit:contain!important;}.shot-profile-copy h1{font-size:clamp(30px,9vw,54px);}.shot-profile-story{margin-top:15px;}.shot-profile-story p{font-size:11px;}}
